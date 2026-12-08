@@ -12,7 +12,7 @@ It was a pleasure to participate in a design meetup hosted by Weblink Internatio
 
 As generating images becomes increasingly effortless, the mere ability to "create an image" is no longer the rarest skill. True differentiation now lies in a designer’s professional aesthetic, their perspective on a product, their unique design language, their industry-specific experience (such as in the server sector), and—crucially—how they construct their own personalized AI workflow.
 
-> :sparkles: **What stays unique:** aesthetic · product perspective · design language · industry experience (servers) · my own AI workflow
+> **What stays unique:** aesthetic · product perspective · design language · industry experience (servers) · my own AI workflow
 
 While AI can mimic styles, it cannot necessarily grasp the reasoning behind your specific choices. It might generate 100 variations, but the final decision—determining which one best represents the brand—still rests with the designer. The challenge lies in developing a workflow that is uniquely your own.
 

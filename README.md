@@ -44,6 +44,6 @@ source_label: LinkedIn 電子報
 
 ### 關鍵字 icon
 
-在小標、粗體關鍵字、清單或圖表標題前寫 `:icon名稱:` 就會顯示粉紅色線條 icon，例如 `## :chart: 數據觀察`、`- :chip: **電子硬體**`。
+建議只在小標前加一個 icon：寫 `## :chart: 數據觀察` 就會顯示粉紅色線條 icon。
 
 可用：`target users chip code gear briefcase cap book wrench chart lightbulb info globe route sparkles pin calendar clock link hash pen check language`

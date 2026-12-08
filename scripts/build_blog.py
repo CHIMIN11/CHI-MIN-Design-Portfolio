@@ -240,7 +240,7 @@ main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 96px}
 .card a:hover h2{color:var(--pink)}
 .card p{margin:0 0 14px;color:var(--dim);font-size:15.5px;line-height:1.75}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 8px;color:var(--silver);font:500 12.5px/1.2 Inter,"Noto Sans TC",sans-serif}
+.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--silver);font:500 12.5px/1.2 Inter,"Noto Sans TC",sans-serif}
 .tag .ic{width:12px;height:12px;color:var(--pink);margin:0}
 .ic{width:1.05em;height:1.05em;vertical-align:-.17em;color:var(--pink);margin-right:.38em;flex:none}
 .ic-chip{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(224,21,111,.08);flex:none}
@@ -262,7 +262,7 @@ main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 96px}
 .byline .dot{color:var(--pink)}
 article.body{max-width:744px;margin:0 auto;padding-top:28px;font-size:18px;line-height:1.75;color:rgba(0,0,0,.88)}
 article.body h2{margin:52px 0 16px;font:700 25px/1.4 Inter,"Noto Sans TC",sans-serif;color:var(--head);display:flex;gap:12px;align-items:center}
-article.body h2 .ic{width:20px;height:20px;margin:0;padding:8px;box-sizing:content-box;border-radius:10px;background:rgba(224,21,111,.08)}
+article.body h2 .ic{width:20px;height:20px;margin:0}
 article.body h3{margin:36px 0 10px;font:600 19px/1.5 Inter,"Noto Sans TC",sans-serif;color:var(--head)}
 article.body p{margin:0 0 22px}
 article.body li .ic,article.body p > .ic:first-child{color:var(--pink)}
@@ -392,9 +392,9 @@ def render_index(posts):
     cards = []
     for p in posts:
         issue = f'<span class="issue">{esc(p["issue"])}</span>' if p.get("issue") else ""
-        tg = "".join(f'<span class="tag">{icon("hash")}{esc(t)}</span>' for t in p["tags"])
+        tg = "".join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])
         cards.append(f"""<li class="card" data-tags="{esc('|'.join(p['tags']))}"><a href="{p['slug']}.html">
- <div class="meta mono"><span>{icon("calendar")}{date_label(p)}</span>{issue}<span>{icon("clock")}{p['minutes']} MIN READ</span></div>
+ <div class="meta mono"><span>{date_label(p)}</span>{issue}<span>{p['minutes']} MIN READ</span></div>
  <div lang="{p.get('lang', 'zh-Hant')}"><h2>{esc(p['title'])}</h2><p>{esc(p.get('summary', ''))}</p><div class="tags">{tg}</div></div>
  <span class="arrow" aria-hidden="true">→</span></a></li>""")
     body = f"""<main>
@@ -414,7 +414,7 @@ def render_index(posts):
 
 def render_post(p, prev, nxt):
     issue = f'<span class="issue mono">{esc(p["issue"])}</span>' if p.get("issue") else ""
-    tg = "".join(f'<span class="tag">{icon("hash")}{esc(t)}</span>' for t in p["tags"])
+    tg = "".join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])
     src = ""
     if p.get("source"):
         label = p.get("source_label", "Original")
@@ -434,7 +434,7 @@ def render_post(p, prev, nxt):
  <h1>{esc(p['title'])}</h1>
  <div class="author"><img src="avatar.jpg" alt="CHI MIN 莊琦閔" width="56" height="56">
   <div class="who"><b>Chimin 琦閔 Chuang 莊</b><span>Marketing Senior Specialist &amp; Server Industrial Designer · Inventec</span>
-  <span class="when">{icon("calendar")}{date_label(p)}<span>{icon("clock")}{p['minutes']} min read</span></span></div></div>
+  <span class="when">{date_label(p)} · {p['minutes']} min read</span></div></div>
  <div class="tags" style="margin-top:20px">{tg}</div>
 </div>
 <article class="body" lang="{p.get('lang', 'zh-Hant')}">
