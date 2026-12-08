@@ -4,7 +4,7 @@ Static site: open `index.html`. Rendering uses Preact (vendored in `vendor/`); a
 
 ## Journal (blog)
 
-Live at `/blog/`. The notebook overlay on the desk has a **JOURNAL →** button that opens it.
+Live at `/blog/` (white, LinkedIn-style article layout). The notebook overlay on the desk has a **JOURNAL →** button that opens it.
 
 ### 發一篇新文章
 
@@ -41,3 +41,9 @@ source_label: LinkedIn 電子報
 ````
 
 想暫時不公開，在開頭加 `draft: true`。本機重建：`python3 scripts/build_blog.py`。
+
+### 關鍵字 icon
+
+在小標、粗體關鍵字、清單或圖表標題前寫 `:icon名稱:` 就會顯示粉紅色線條 icon，例如 `## :chart: 數據觀察`、`- :chip: **電子硬體**`。
+
+可用：`target users chip code gear briefcase cap book wrench chart lightbulb info globe route sparkles pin calendar clock link hash pen check language`
