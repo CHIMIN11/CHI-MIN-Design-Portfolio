@@ -40,6 +40,8 @@ source_label: LinkedIn 電子報
 ```
 ````
 
+封面圖：在開頭加 `cover: img/檔名.jpg`（圖片放在 `blog/img/`）。內文插圖：單獨一行寫 `![圖片說明](img/檔名.jpg)`。
+
 想暫時不公開，在開頭加 `draft: true`。本機重建：`python3 scripts/build_blog.py`。
 
 ### 關鍵字 icon

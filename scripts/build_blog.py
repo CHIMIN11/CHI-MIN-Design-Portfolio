@@ -181,6 +181,12 @@ def md(text):
                 items.append(re.sub(pat, "", lines[i].strip())); i += 1
             out.append(f"<{tag}>" + "".join(f"<li>{inline(t)}</li>" for t in items) + f"</{tag}>")
             continue
+        im = re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)$", s)
+        if im:
+            flush()
+            cap = ""
+            out.append(f'<figure class="pic"><img src="{esc(im[2])}" alt="{esc(im[1])}" loading="lazy">{cap}</figure>')
+            i += 1; continue
         para.append(s)
         i += 1
     flush()
@@ -248,7 +254,7 @@ main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 96px}
 .arrow{align-self:center;justify-self:end;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:border-color .25s,transform .35s,color .25s}
 .card a:hover .arrow{border-color:var(--pink);color:var(--pink);transform:translateX(4px)}
 /* article */
-.post-head{padding:clamp(32px,6vw,72px) 0 28px;border-bottom:1px solid var(--line);max-width:744px;margin:0 auto}
+.post-head{padding:clamp(24px,4vw,40px) 0 28px;border-bottom:1px solid var(--line);max-width:744px;margin:0 auto}
 .crumb{color:var(--dim);text-decoration:none}.crumb:hover{color:var(--pink)}
 .post-head .issue{display:inline-block;margin:26px 0 0;color:var(--gold);border:1px solid rgba(168,132,28,.45);border-radius:999px;padding:6px 12px}
 .post-head h1{margin:18px 0 26px;font:700 clamp(28px,4vw,40px)/1.3 Inter,"Noto Sans TC",sans-serif;color:var(--head);letter-spacing:-.005em}
@@ -278,6 +284,10 @@ article.body ul li > .ic:first-child{margin-right:.5em}
 article.body blockquote{margin:30px 0;padding:18px 22px;border-left:1px solid var(--pink);background:linear-gradient(90deg,rgba(224,21,111,.06),transparent)}
 article.body blockquote p{margin:0}
 article.body img{max-width:100%;border-radius:6px}
+.pic{margin:8px 0 30px}.pic img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.pic figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--dim);text-align:center}
+.cover{max-width:744px;margin:clamp(20px,4vw,40px) auto 0}.cover img{display:block;width:100%;height:auto;border-radius:10px}
+.card .thumb{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:8px;margin-bottom:18px;border:1px solid var(--line)}
 article.body hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 article.body code{font-family:"JetBrains Mono",monospace;font-size:.88em;color:var(--gold)}
 .bars{margin:8px 0 34px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:8px;background:var(--ink)}
@@ -340,7 +350,8 @@ JS = r"""
 """
 
 
-def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head=""):
+def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head="", image=None):
+    og_img = image or OG_IMAGE
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -353,7 +364,7 @@ def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head=
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="alternate" type="application/rss+xml" title="CHI MIN — Journal" href="{SITE}/blog/feed.xml">
@@ -395,7 +406,7 @@ def render_index(posts):
         tg = "".join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])
         cards.append(f"""<li class="card" data-tags="{esc('|'.join(p['tags']))}"><a href="{p['slug']}.html">
  <div class="meta mono"><span>{date_label(p)}</span>{issue}<span>{p['minutes']} MIN READ</span></div>
- <div lang="{p.get('lang', 'zh-Hant')}"><h2>{esc(p['title'])}</h2><p>{esc(p.get('summary', ''))}</p><div class="tags">{tg}</div></div>
+ <div lang="{p.get('lang', 'zh-Hant')}">{f'<img class="thumb" src="{esc(p["cover"])}" alt="" loading="lazy">' if p.get("cover") else ""}<h2>{esc(p['title'])}</h2><p>{esc(p.get('summary', ''))}</p><div class="tags">{tg}</div></div>
  <span class="arrow" aria-hidden="true">→</span></a></li>""")
     body = f"""<main>
 <section class="hero">
@@ -428,6 +439,7 @@ def render_post(p, prev, nxt):
     pager += "</nav>"
     body = f"""<div class="progress" aria-hidden="true"></div>
 <main>
+{f'<figure class="cover"><img src="{esc(p["cover"])}" alt="" loading="eager"></figure>' if p.get("cover") else ""}
 <div class="post-head" lang="{p.get('lang', 'zh-Hant')}">
  <a class="crumb mono" href="index.html">← All posts</a><br>
  {issue}
@@ -447,7 +459,8 @@ def render_post(p, prev, nxt):
 </div>
 </main>"""
     return shell(f"{p['title']} — CHI MIN", p.get("summary", p["title"]), body,
-                 f"{SITE}/blog/{p['slug']}.html", lang=p.get("lang", "zh-Hant"), og_type="article")
+                 f"{SITE}/blog/{p['slug']}.html", lang=p.get("lang", "zh-Hant"), og_type="article",
+                 image=(f"{SITE}/blog/{p['cover']}" if p.get("cover") and not p["cover"].startswith("http") else p.get("cover")))
 
 
 def render_feed(posts):
