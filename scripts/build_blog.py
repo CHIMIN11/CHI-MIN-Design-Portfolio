@@ -221,7 +221,7 @@ header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justi
 .brand b{color:var(--pink);font-weight:700}
 .brand::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,45,141,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 10s ease-in-out infinite 1.5s}
 @keyframes sweep{0%,88%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-nav.top a{color:var(--silver);text-decoration:none;margin-left:22px;opacity:.75;transition:opacity .25s,color .25s}
+nav.top a{color:var(--silver);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:.08em;opacity:.75;transition:opacity .25s,color .25s}
 nav.top a:hover,nav.top a[aria-current]{opacity:1;color:var(--pink)}
 main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 96px}
 .hero{padding:clamp(56px,9vw,112px) 0 40px;border-bottom:1px solid var(--line);position:relative}
@@ -374,17 +374,17 @@ def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head=
 </head>
 <body>
 <header class="top">
- <a class="brand" href="../index.html" aria-label="CHI MIN home">CHI MIN<b>.</b></a>
+ <a class="brand" href="../index.html" aria-label="CHI MIN 作品集首頁">CHI MIN<b>.</b></a>
  <nav class="top mono" aria-label="Site">
-  <a href="../index.html">Desk</a>
-  <a href="index.html"{' aria-current="page"' if og_type == 'website' else ''}>Blog</a>
-  <a href="{BEHANCE}" target="_blank" rel="noopener">Behance</a>
+  <a href="../index.html">作品集</a>
+  <a href="index.html"{' aria-current="page"' if og_type == 'website' else ''}>部落格</a>
+  <a href="{BEHANCE}" target="_blank" rel="noopener">Behance 作品</a>
  </nav>
 </header>
 {body}
 <footer class="mono">
  <span>© {datetime.date.today().year} CHI MIN · Industrial Design · Taipei</span>
- <span><a href="feed.xml">RSS</a><a href="{LINKEDIN_NEWSLETTER}" target="_blank" rel="noopener">LinkedIn Newsletter</a><a href="../index.html">Back to Desk</a></span>
+ <span><a href="feed.xml">RSS 訂閱</a><a href="{LINKEDIN_NEWSLETTER}" target="_blank" rel="noopener">LinkedIn 電子報</a><a href="../index.html">回到作品集</a></span>
 </footer>
 <script>{JS}</script>
 </body>
@@ -398,14 +398,14 @@ def render_index(posts):
         for t in p["tags"]:
             if t not in tags:
                 tags.append(t)
-    filt = ['<button type="button" data-tag="*" aria-pressed="true">ALL</button>'] + \
+    filt = ['<button type="button" data-tag="*" aria-pressed="true">全部</button>'] + \
            [f'<button type="button" data-tag="{esc(t)}" aria-pressed="false">{esc(t)}</button>' for t in tags]
     cards = []
     for p in posts:
         issue = f'<span class="issue">{esc(p["issue"])}</span>' if p.get("issue") else ""
         tg = "".join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])
         cards.append(f"""<li class="card" data-tags="{esc('|'.join(p['tags']))}"><a href="{p['slug']}.html">
- <div class="meta mono"><span>{date_label(p)}</span>{issue}<span>{p['minutes']} MIN READ</span></div>
+ <div class="meta mono"><span>{date_label(p)}</span>{issue}<span>閱讀 {p['minutes']} 分鐘</span></div>
  <div lang="{p.get('lang', 'zh-Hant')}">{f'<img class="thumb" src="{esc(p["cover"])}" alt="" loading="lazy">' if p.get("cover") else ""}<h2>{esc(p['title'])}</h2><p>{esc(p.get('summary', ''))}</p><div class="tags">{tg}</div></div>
  <span class="arrow" aria-hidden="true">→</span></a></li>""")
     body = f"""<main>
@@ -430,23 +430,23 @@ def render_post(p, prev, nxt):
     if p.get("source"):
         label = p.get("source_label", "Original")
         src = f"""<aside class="source"><span>本文同步自 {esc(label)}。歡迎訂閱，第一時間收到新文章。</span>
- <a class="btn" href="{esc(p['source'])}" target="_blank" rel="noopener">READ ON {esc(label.upper() if label.isascii() else 'LINKEDIN')} ↗</a></aside>"""
+ <a class="btn" href="{esc(p['source'])}" target="_blank" rel="noopener">到 LinkedIn 閱讀原文 ↗</a></aside>"""
     pager = '<nav class="pager" aria-label="More posts">'
     if nxt:
-        pager += f'<a class="prev" href="{nxt["slug"]}.html"><span class="mono">← Older</span><b>{esc(nxt["title"])}</b></a>'
+        pager += f'<a class="prev" href="{nxt["slug"]}.html"><span class="mono">← 上一篇</span><b>{esc(nxt["title"])}</b></a>'
     if prev:
-        pager += f'<a class="next" href="{prev["slug"]}.html"><span class="mono">Newer →</span><b>{esc(prev["title"])}</b></a>'
+        pager += f'<a class="next" href="{prev["slug"]}.html"><span class="mono">下一篇 →</span><b>{esc(prev["title"])}</b></a>'
     pager += "</nav>"
     body = f"""<div class="progress" aria-hidden="true"></div>
 <main>
 {f'<figure class="cover"><img src="{esc(p["cover"])}" alt="" loading="eager"></figure>' if p.get("cover") else ""}
 <div class="post-head" lang="{p.get('lang', 'zh-Hant')}">
- <a class="crumb mono" href="index.html">← All posts</a><br>
+ <a class="crumb mono" href="index.html">← 所有文章</a><br>
  {issue}
  <h1>{esc(p['title'])}</h1>
  <div class="author"><img src="avatar.jpg" alt="CHI MIN 莊琦閔" width="56" height="56">
   <div class="who"><b>Chimin 琦閔 Chuang 莊</b><span>Marketing Senior Specialist &amp; Server Industrial Designer · Inventec</span>
-  <span class="when">{date_label(p)} · {p['minutes']} min read</span></div></div>
+  <span class="when">{date_label(p)} · 閱讀 {p['minutes']} 分鐘</span></div></div>
  <div class="tags" style="margin-top:20px">{tg}</div>
 </div>
 <article class="body" lang="{p.get('lang', 'zh-Hant')}">
@@ -455,7 +455,7 @@ def render_post(p, prev, nxt):
 {src}
 {pager}
 <div style="max-width:744px;margin:28px auto 0;display:flex;gap:12px;flex-wrap:wrap">
- <a class="btn ghost" href="index.html">ALL POSTS</a><a class="btn ghost" href="../index.html">BACK TO DESK</a>
+ <a class="btn ghost" href="index.html">所有文章</a><a class="btn ghost" href="../index.html">回到作品集</a>
 </div>
 </main>"""
     return shell(f"{p['title']} — CHI MIN", p.get("summary", p["title"]), body,

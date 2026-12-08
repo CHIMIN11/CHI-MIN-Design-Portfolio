@@ -26,7 +26,7 @@ header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justi
 .brand b{color:var(--pink);font-weight:700}
 .brand::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,45,141,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 10s ease-in-out infinite 1.5s}
 @keyframes sweep{0%,88%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-nav.top a{color:var(--silver);text-decoration:none;margin-left:22px;opacity:.75;transition:opacity .25s,color .25s}
+nav.top a{color:var(--silver);text-decoration:none;margin-left:22px;font-size:13px;letter-spacing:.08em;opacity:.75;transition:opacity .25s,color .25s}
 nav.top a:hover,nav.top a[aria-current]{opacity:1;color:var(--pink)}
 main{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px) 96px}
 .hero{padding:clamp(56px,9vw,112px) 0 40px;border-bottom:1px solid var(--line);position:relative}
@@ -139,11 +139,11 @@ footer a{color:var(--silver);text-decoration:none;margin-left:18px}footer a:hove
 </head>
 <body>
 <header class="top">
- <a class="brand" href="../index.html" aria-label="CHI MIN home">CHI MIN<b>.</b></a>
+ <a class="brand" href="../index.html" aria-label="CHI MIN 作品集首頁">CHI MIN<b>.</b></a>
  <nav class="top mono" aria-label="Site">
-  <a href="../index.html">Desk</a>
-  <a href="index.html" aria-current="page">Blog</a>
-  <a href="https://www.behance.net/CHI-MIN" target="_blank" rel="noopener">Behance</a>
+  <a href="../index.html">作品集</a>
+  <a href="index.html" aria-current="page">部落格</a>
+  <a href="https://www.behance.net/CHI-MIN" target="_blank" rel="noopener">Behance 作品</a>
  </nav>
 </header>
 <main>
@@ -151,21 +151,21 @@ footer a{color:var(--silver);text-decoration:none;margin-left:18px}footer a:hove
  <span class="mono" style="color:var(--pink)">Blog · 設計筆記</span>
  <h1>Notes from<br>the <em>desk</em>.</h1>
  <p>在科技業做設計、行銷與展會的第一手觀察 —— AI 伺服器、CMF、工作流程，以及一路上遇到的人和事。<span class="gold">同步自 LinkedIn 電子報。</span></p>
- <div class="filters" role="group" aria-label="Filter by tag"><button type="button" data-tag="*" aria-pressed="true">ALL</button><button type="button" data-tag="職涯" aria-pressed="false">職涯</button><button type="button" data-tag="伺服器產業" aria-pressed="false">伺服器產業</button><button type="button" data-tag="數據整理" aria-pressed="false">數據整理</button><button type="button" data-tag="Perspective" aria-pressed="false">Perspective</button><button type="button" data-tag="AI Workflow" aria-pressed="false">AI Workflow</button><button type="button" data-tag="Design" aria-pressed="false">Design</button></div>
+ <div class="filters" role="group" aria-label="Filter by tag"><button type="button" data-tag="*" aria-pressed="true">全部</button><button type="button" data-tag="職涯" aria-pressed="false">職涯</button><button type="button" data-tag="伺服器產業" aria-pressed="false">伺服器產業</button><button type="button" data-tag="數據整理" aria-pressed="false">數據整理</button><button type="button" data-tag="Perspective" aria-pressed="false">Perspective</button><button type="button" data-tag="AI Workflow" aria-pressed="false">AI Workflow</button><button type="button" data-tag="Design" aria-pressed="false">Design</button></div>
 </section>
 <ul class="list">
 <li class="card" data-tags="職涯|伺服器產業|數據整理"><a href="inventec-new-grad-server-rd.html">
- <div class="meta mono"><span>2026.12.08</span><span class="issue">2026 創刊號</span><span>3 MIN READ</span></div>
+ <div class="meta mono"><span>2026.12.08</span><span class="issue">2026 創刊號</span><span>閱讀 3 分鐘</span></div>
  <div lang="zh-Hant"><img class="thumb" src="img/new-grad-01.jpg" alt="" loading="lazy"><h2>新鮮人想進伺服器研發？英業達新訓班的 104 公開應徵數據，讓你踏入第一步！</h2><p>英業達今年開了首屆【新訓班】，一次招 7 個伺服器研發職缺。我把 104 上公開的「應徵分析」整理成新鮮人看得懂的樣子。</p><div class="tags"><span class="tag">職涯</span><span class="tag">伺服器產業</span><span class="tag">數據整理</span></div></div>
  <span class="arrow" aria-hidden="true">→</span></a></li><li class="card" data-tags="Perspective|AI Workflow|Design"><a href="ai-workflow-designers.html">
- <div class="meta mono"><span>2026</span><span>1 MIN READ</span></div>
+ <div class="meta mono"><span>2026</span><span>閱讀 1 分鐘</span></div>
  <div lang="en"><h2>As AI Enters the Era of Workflows, How Can Designers Remain Unique?</h2><p>As generating images becomes effortless, true differentiation lies in aesthetic, product perspective, design language, industry experience — and your own AI workflow.</p><div class="tags"><span class="tag">Perspective</span><span class="tag">AI Workflow</span><span class="tag">Design</span></div></div>
  <span class="arrow" aria-hidden="true">→</span></a></li>
 </ul>
 </main>
 <footer class="mono">
  <span>© 2026 CHI MIN · Industrial Design · Taipei</span>
- <span><a href="feed.xml">RSS</a><a href="https://www.linkedin.com/newsletters/%E6%96%B0%E9%AE%AE%E4%BA%BA%E6%83%B3%E9%80%B2%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%A0%94%E7%99%BC%EF%BC%9F%E6%88%91%E6%8A%8A%E8%8B%B1%E6%A5%AD%E9%81%94%E6%96%B0%E8%A8%93%E7%8F%AD%E7%9A%84%E5%85%AC%E9%96%8B%E6%87%89%E5%BE%B5%E6%95%B8%E6%93%9A%E6%95%B4%E7%90%86%E7%B5%A6%E4%BD%A0-7535958242032693249/" target="_blank" rel="noopener">LinkedIn Newsletter</a><a href="../index.html">Back to Desk</a></span>
+ <span><a href="feed.xml">RSS 訂閱</a><a href="https://www.linkedin.com/newsletters/%E6%96%B0%E9%AE%AE%E4%BA%BA%E6%83%B3%E9%80%B2%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%A0%94%E7%99%BC%EF%BC%9F%E6%88%91%E6%8A%8A%E8%8B%B1%E6%A5%AD%E9%81%94%E6%96%B0%E8%A8%93%E7%8F%AD%E7%9A%84%E5%85%AC%E9%96%8B%E6%87%89%E5%BE%B5%E6%95%B8%E6%93%9A%E6%95%B4%E7%90%86%E7%B5%A6%E4%BD%A0-7535958242032693249/" target="_blank" rel="noopener">LinkedIn 電子報</a><a href="../index.html">回到作品集</a></span>
 </footer>
 <script>
 (function(){
