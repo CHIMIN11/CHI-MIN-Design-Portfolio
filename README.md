@@ -2,9 +2,9 @@
 
 Static site: open `index.html`. Rendering uses Preact (vendored in `vendor/`); all images are in `assets/`.
 
-## Journal (blog)
+## Blog
 
-Live at `/blog/` (white, LinkedIn-style article layout). The notebook overlay on the desk has a **JOURNAL →** button that opens it.
+Live at `/blog/` (white, LinkedIn-style article layout). The notebook overlay on the desk has a **BLOG →** button that opens it.
 
 ### 發一篇新文章
 

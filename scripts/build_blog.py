@@ -367,7 +367,7 @@ def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head=
 <meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="alternate" type="application/rss+xml" title="CHI MIN — Journal" href="{SITE}/blog/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="CHI MIN — Blog" href="{SITE}/blog/feed.xml">
 {FONTS}
 <style>{CSS}</style>
 {extra_head}
@@ -377,7 +377,7 @@ def shell(title, desc, body, url, lang="zh-Hant", og_type="website", extra_head=
  <a class="brand" href="../index.html" aria-label="CHI MIN home">CHI MIN<b>.</b></a>
  <nav class="top mono" aria-label="Site">
   <a href="../index.html">Desk</a>
-  <a href="index.html"{' aria-current="page"' if og_type == 'website' else ''}>Journal</a>
+  <a href="index.html"{' aria-current="page"' if og_type == 'website' else ''}>Blog</a>
   <a href="{BEHANCE}" target="_blank" rel="noopener">Behance</a>
  </nav>
 </header>
@@ -410,7 +410,7 @@ def render_index(posts):
  <span class="arrow" aria-hidden="true">→</span></a></li>""")
     body = f"""<main>
 <section class="hero">
- <span class="mono" style="color:var(--pink)">Journal · 設計筆記</span>
+ <span class="mono" style="color:var(--pink)">Blog · 設計筆記</span>
  <h1>Notes from<br>the <em>desk</em>.</h1>
  <p>在科技業做設計、行銷與展會的第一手觀察 —— AI 伺服器、CMF、工作流程，以及一路上遇到的人和事。<span class="gold">同步自 LinkedIn 電子報。</span></p>
  <div class="filters" role="group" aria-label="Filter by tag">{''.join(filt)}</div>
@@ -419,7 +419,7 @@ def render_index(posts):
 {''.join(cards)}
 </ul>
 </main>"""
-    return shell("Journal — CHI MIN", "CHI MIN 的設計筆記：AI 伺服器、CMF、設計工作流程與科技業第一手觀察。",
+    return shell("Blog — CHI MIN", "CHI MIN 的設計筆記：AI 伺服器、CMF、設計工作流程與科技業第一手觀察。",
                  body, f"{SITE}/blog/")
 
 
@@ -474,7 +474,7 @@ def render_feed(posts):
         items.append(f"""<item><title>{esc(p['title'])}</title><link>{SITE}/blog/{p['slug']}.html</link>
 <guid>{SITE}/blog/{p['slug']}.html</guid><pubDate>{pub}</pubDate><description>{esc(p.get('summary', ''))}</description></item>""")
     return f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>CHI MIN — Journal</title><link>{SITE}/blog/</link>
+<rss version="2.0"><channel><title>CHI MIN — Blog</title><link>{SITE}/blog/</link>
 <description>Design, marketing and AI server notes by CHI MIN.</description><language>zh-TW</language>
 {''.join(items)}
 </channel></rss>
